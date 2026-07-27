@@ -221,17 +221,13 @@ nav{display:flex;align-items:center;justify-content:space-between;}
 
 /* ===== HOW IT WORKS ===== */
 .hiw-wrap{background:var(--panel);}
-.timeline{position:relative;margin-top:60px;}
-.timeline-line{position:absolute;top:0;bottom:0;left:20px;width:1px;background:var(--line);}
-@media (max-width:700px){.timeline-line{left:14px;}}
-.tl-item{position:relative;padding-left:70px;padding-bottom:56px;}
-@media (max-width:700px){.tl-item{padding-left:46px;}}
-.tl-item:last-child{padding-bottom:0;}
-.tl-dot{position:absolute;left:12px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:2px solid var(--gold-bright);}
-@media (max-width:700px){.tl-dot{left:6px;}}
-.tl-item h4{font-family:var(--display);font-size:22px;color:var(--white);font-weight:600;}
+.timeline{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(3, 1fr);gap:40px 30px;}
+@media (max-width:900px){.timeline{grid-template-columns:repeat(2, 1fr);}}
+@media (max-width:600px){.timeline{grid-template-columns:1fr;}}
+.tl-item{position:relative;padding:24px;background:var(--line);border-radius:16px;}
+.tl-item h4{font-family:var(--display);font-size:20px;color:var(--white);font-weight:600;}
 .tl-item .step-label{font-family:var(--mono);font-size:11px;color:var(--gold-bright);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:block;}
-.tl-item p{color:var(--ink-dim);margin-top:8px;max-width:500px;font-size:14.5px;line-height:1.65;}
+.tl-item p{color:var(--ink-dim);margin-top:8px;font-size:13.5px;line-height:1.55;}
 
 /* ===== AUTHOR CTA STRIP ===== */
 .author-strip{background:linear-gradient(120deg,var(--wood-deep),var(--bg) 65%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -304,11 +300,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <nav>
       <a href="#hero" class="logo">Written<span class="by">by</span><span class="mark">Unknown</span>Author</a>
       <div class="nav-links">
-        <a href="#extract">Discover</a>
-        <a href="#bestsellers">Bestsellers</a>
-        <a href="#categories">Categories</a>
-        <a href="#authors">Authors</a>
-        <a href="#newsletter" class="nav-cta">Sign In</a>
+        <a href="books.html">Collection</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="search.html">Search</a>
+        <a href="cart.html" class="nav-cta">Cart (0)</a>
       </div>
       <div class="burger"><span></span><span></span><span></span></div>
     </nav>
@@ -350,22 +346,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <div class="book-stage-3d">
         <div class="exhibit-book c1" id="exhibitBook">
           <div class="particle-burst" id="particleBurst"></div>
-          <span class="g-tag" id="exhibitGenre">Fantasy</span>
+          <span class="g-tag" id="exhibitGenre">Upcoming</span>
           <div>
-            <div class="ex-title" id="exhibitTitle">The Glass Orchard</div>
-            <div class="ex-author" id="exhibitAuthor">Maren Ilić</div>
+            <div class="ex-title" id="exhibitTitle">Not Yet Published</div>
+            <div class="ex-author" id="exhibitAuthor">Unknown Author</div>
           </div>
         </div>
       </div>
       <div class="product-card" id="productCard">
-        <div class="p-rank" id="pRank">No. 01 — Fantasy</div>
-        <h4 id="pTitle">The Glass Orchard</h4>
-        <div class="p-author" id="pAuthor">by Maren Ilić</div>
+        <div class="p-rank" id="pRank">No. 01 — Upcoming</div>
+        <h4 id="pTitle">Not Yet Published</h4>
+        <div class="p-author" id="pAuthor">by Unknown Author</div>
         <span class="p-stars">★★★★★</span>
         <div class="p-price-row">
-          <span class="p-price" id="pPrice">₹499</span>
-          <span class="p-old" id="pOld">₹799</span>
-          <span class="p-off">40% OFF</span>
+          <span class="p-price" id="pPrice">Coming Soon</span>
+          <span class="p-old" id="pOld"></span>
+          <span class="p-off">0% OFF</span>
         </div>
         <div class="p-btns">
           <button class="btn btn-primary btn-sm" style="flex:1 1 100%;">Buy Now</button>
@@ -397,12 +393,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   <div class="container">
     <div class="swiper bsSwiper">
       <div class="swiper-wrapper">
-        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c1"><span class="bs-discount">40% OFF</span><div><div class="t">The Glass Orchard</div><div class="a">Maren Ilić</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old">₹799</span>₹499</span></div><div class="bs-actions"><button>Add to Cart</button><button class="buy">Buy Now</button></div></div></div>
-        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c5"><span class="bs-discount">25% OFF</span><div><div class="t">Departure Protocol</div><div class="a">Nadia Voss</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★☆</span><span class="bs-price"><span class="old">₹599</span>₹449</span></div><div class="bs-actions"><button>Add to Cart</button><button class="buy">Buy Now</button></div></div></div>
-        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c6"><span class="bs-discount">30% OFF</span><div><div class="t">Paper Coastlines</div><div class="a">Elena Marsh</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★☆</span><span class="bs-price"><span class="old">₹549</span>₹384</span></div><div class="bs-actions"><button>Add to Cart</button><button class="buy">Buy Now</button></div></div></div>
-        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c2"><span class="bs-discount">20% OFF</span><div><div class="t">The Quiet Ledger</div><div class="a">Callum Reyes</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old">₹650</span>₹520</span></div><div class="bs-actions"><button>Add to Cart</button><button class="buy">Buy Now</button></div></div></div>
-        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c4"><span class="bs-discount">35% OFF</span><div><div class="t">Ordinary Weather</div><div class="a">Thomas Okri</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old">₹720</span>₹468</span></div><div class="bs-actions"><button>Add to Cart</button><button class="buy">Buy Now</button></div></div></div>
-        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c3"><span class="bs-discount">15% OFF</span><div><div class="t">Salt & Interest</div><div class="a">Robin Achebe</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★☆</span><span class="bs-price"><span class="old">₹499</span>₹424</span></div><div class="bs-actions"><button>Add to Cart</button><button class="buy">Buy Now</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c1"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c5"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c6"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c2"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c4"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c3"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
       </div>
       <div class="swiper-button-prev"></div>
       <div class="swiper-button-next"></div>
@@ -411,76 +407,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   </div>
 </section>
 
-<!-- ============ CATEGORIES ============ -->
-<section class="section-pad" id="categories">
-  <div class="container">
-    <div class="section-head reveal-up">
-      <div class="eyebrow">Explore by genre</div>
-      <h2>Eleven shelves. Endless unknowns.</h2>
-    </div>
-    <div class="cat-grid reveal-up">
-      <div class="cat-tile"><div class="cat-icon">Fi</div><h4>Fiction</h4></div>
-      <div class="cat-tile"><div class="cat-icon">My</div><h4>Mystery</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Fa</div><h4>Fantasy</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Ro</div><h4>Romance</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Ho</div><h4>Horror</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Sh</div><h4>Self Help</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Bu</div><h4>Business</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Te</div><h4>Technology</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Po</div><h4>Poetry</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Ph</div><h4>Philosophy</h4></div>
-      <div class="cat-tile"><div class="cat-icon">Ch</div><h4>Children's Books</h4></div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ ABOUT / MISSION / COUNTERS ============ -->
-<section class="section-pad about-wrap">
-  <div class="container">
-    <div class="section-head reveal-up">
-      <div class="eyebrow">About the brand</div>
-      <h2>WrittenByUnknownAuthor</h2>
-      <p>Every unknown writer deserves to be discovered.</p>
-    </div>
-    <div class="about-split">
-      <div class="mission-list reveal-up">
-        <div class="mission-item"><span class="mi-num">01</span><div><h5>Why We Exist</h5><p>Most great manuscripts never reach a shelf. We built the shelf they were missing.</p></div></div>
-        <div class="mission-item"><span class="mi-num">02</span><div><h5>Our Mission</h5><p>Give every independent author the same chance a bestseller gets — visibility, not luck.</p></div></div>
-        <div class="mission-item"><span class="mi-num">03</span><div><h5>Our Vision</h5><p>A world where a book's discovery depends on its sentences, not its publisher's budget.</p></div></div>
-        <div class="mission-item"><span class="mi-num">04</span><div><h5>Community First</h5><p>Readers and writers reviewing, recommending, and rooting for each other — no algorithm required.</p></div></div>
-        <div class="mission-item"><span class="mi-num">05</span><div><h5>Reader-First Philosophy</h5><p>No sponsored placements. What's featured earned its spot from readers who finished it.</p></div></div>
-        <div class="mission-item"><span class="mi-num">06</span><div><h5>Supporting Independent Authors</h5><p>Fair royalties, real promotion, and a publishing process that respects the writer's time.</p></div></div>
-      </div>
-      <div class="stats-grid2 reveal-up">
-        <div class="stat2"><div class="num" data-count="12400" data-suffix="+">0</div><div class="label">Books Published</div></div>
-        <div class="stat2"><div class="num" data-count="118000" data-suffix="+">0</div><div class="label">Readers</div></div>
-        <div class="stat2"><div class="num" data-count="640" data-suffix="+">0</div><div class="label">Authors</div></div>
-        <div class="stat2"><div class="num" data-count="34" data-suffix="">0</div><div class="label">Countries Served</div></div>
-        <div class="stat2" style="grid-column:span 2;"><div class="num" data-count="52000" data-suffix="+">0</div><div class="label">Reviews Written by Real Readers</div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ============ WHY CHOOSE US ============ -->
-<section class="section-pad">
-  <div class="container">
-    <div class="section-head reveal-up">
-      <div class="eyebrow">Why choose us</div>
-      <h2>Built like a bookstore.<br>Run like a promise.</h2>
-    </div>
-    <div class="why-grid reveal-up">
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Original Books</h4><p>Every title is vetted before it reaches the shelf.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Independent Authors</h4><p>No ghostwritten bestseller mills, ever.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Secure Payments</h4><p>Encrypted checkout, every time you buy.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Fast Delivery</h4><p>Digital in seconds, physical within days.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Digital & Physical</h4><p>Read on any device, or hold the hardcover.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Global Shipping</h4><p>Delivered to 34 countries and counting.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Easy Returns</h4><p>Not the right story? Return it, no questions.</p></div>
-      <div class="why-feat"><div class="wf-icon">◆</div><h4>Order Tracking</h4><p>Watch your book travel from press to porch.</p></div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ HOW IT WORKS ============ -->
 <section class="section-pad hiw-wrap">
@@ -490,13 +418,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <h2>From shelf to doorstep.</h2>
     </div>
     <div class="timeline reveal-up">
-      <div class="timeline-line"></div>
-      <div class="tl-item"><div class="tl-dot"></div><span class="step-label">Step 01</span><h4>Browse Books</h4><p>Explore genres, bestsellers, and hidden gems across the shelf.</p></div>
-      <div class="tl-item"><div class="tl-dot"></div><span class="step-label">Step 02</span><h4>Choose Your Favorite</h4><p>Read the sample, check the reviews, trust your instinct.</p></div>
-      <div class="tl-item"><div class="tl-dot"></div><span class="step-label">Step 03</span><h4>Add to Cart</h4><p>Digital, physical, or both — your call.</p></div>
-      <div class="tl-item"><div class="tl-dot"></div><span class="step-label">Step 04</span><h4>Secure Checkout</h4><p>Cards, UPI, and wallets, all encrypted end to end.</p></div>
-      <div class="tl-item"><div class="tl-dot"></div><span class="step-label">Step 05</span><h4>Track Your Order</h4><p>Watch it move from Confirmed to Out for Delivery in real time.</p></div>
-      <div class="tl-item"><div class="tl-dot"></div><span class="step-label">Step 06</span><h4>Delivered to Your Doorstep</h4><p>Or downloaded straight to your library. Either way, it's yours.</p></div>
+      <div class="tl-item"><span class="step-label">Step 01</span><h4>Browse Books</h4><p>Explore genres, bestsellers, and hidden gems across the shelf.</p></div>
+      <div class="tl-item"><span class="step-label">Step 02</span><h4>Choose Your Favorite</h4><p>Read the sample, check the reviews, trust your instinct.</p></div>
+      <div class="tl-item"><span class="step-label">Step 03</span><h4>Add to Cart</h4><p>Digital, physical, or both — your call.</p></div>
+      <div class="tl-item"><span class="step-label">Step 04</span><h4>Secure Checkout</h4><p>Cards, UPI, and wallets, all encrypted end to end.</p></div>
+      <div class="tl-item"><span class="step-label">Step 05</span><h4>Track Your Order</h4><p>Watch it move from Confirmed to Out for Delivery in real time.</p></div>
+      <div class="tl-item"><span class="step-label">Step 06</span><h4>Delivered to Your Doorstep</h4><p>Or downloaded straight to your library. Either way, it's yours.</p></div>
     </div>
   </div>
 </section>
@@ -594,11 +521,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="foot-grid">
       <div class="foot-col" style="max-width:280px;">
         <a href="#hero" class="logo" style="margin-bottom:14px;display:inline-flex;">Written<span class="by">by</span><span class="mark">Unknown</span>Author</a>
-        <p style="font-size:13px;color:var(--ink-dim);margin-top:14px;line-height:1.7;">Stories discover their readers. We're building the shelf that finds them first.</p>
+        <p style="font-size:13px;color:var(--ink-dim);margin-top:14px;line-height:1.7;">Our first stories are arriving soon.</p>
       </div>
-      <div class="foot-col"><h5>Shop</h5><a href="#bestsellers">Books</a><a href="#categories">Categories</a><a href="#newsletter">Track Order</a></div>
-      <div class="foot-col"><h5>Company</h5><a href="#hero">About</a><a href="#authors">Authors</a><a href="#newsletter">Orders</a></div>
-      <div class="foot-col"><h5>Support</h5><a href="#newsletter">Privacy Policy</a><a href="#newsletter">Terms</a><a href="#newsletter">Refund Policy</a><a href="#newsletter">Support</a></div>
+      <div class="foot-col"><h5>Links</h5><a href="books.html">Upcoming Collection</a><a href="contact.html">Become an Author</a><a href="notifications.html">Newsletter</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="about.html">Roadmap</a><a href="about.html">Community</a><a href="contact.html">Contact</a></div>
+      <div class="foot-col"><h5>Support</h5><a href="faq.html">FAQ</a><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
     </div>
     <div class="foot-bottom">
       <div class="copy">© 2026 WrittenByUnknownAuthor. All rights reserved.</div>
@@ -673,11 +600,11 @@ for(let i=0;i<34;i++){
 
 /* ================= MAGICAL EXTRACTION SEQUENCE ================= */
 const books=[
-  {genre:'Fantasy',title:'The Glass Orchard',author:'Maren Ilić',price:'₹499',old:'₹799',rank:'No. 01 — Fantasy',cls:'c1'},
-  {genre:'Sci-Fi',title:'Departure Protocol',author:'Nadia Voss',price:'₹449',old:'₹599',rank:'No. 02 — Sci-Fi',cls:'c5'},
-  {genre:'Romance',title:'Paper Coastlines',author:'Elena Marsh',price:'₹384',old:'₹549',rank:'No. 03 — Romance',cls:'c6'},
-  {genre:'Mystery',title:'The Quiet Ledger',author:'Callum Reyes',price:'₹520',old:'₹650',rank:'No. 04 — Mystery',cls:'c2'},
-  {genre:'Biography',title:'Ordinary Weather',author:'Thomas Okri',price:'₹468',old:'₹720',rank:'No. 05 — Biography',cls:'c4'}
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 01 — Upcoming',cls:'c1'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 02 — Upcoming',cls:'c5'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 03 — Upcoming',cls:'c6'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 04 — Upcoming',cls:'c2'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 05 — Upcoming',cls:'c4'}
 ];
 let activeBook=0;
 const exhibitBook=document.getElementById('exhibitBook');

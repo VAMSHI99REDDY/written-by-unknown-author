@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not Yet Published — Written by Unknown Author</title>
+  <link rel="stylesheet" href="styles/premium-theme.css">
+  <style>
+    .book-details-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      min-height: 70vh;
+    }
+    @media (max-width: 900px) {
+      .book-details-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .hero-mockup {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--surface-gray);
+      border-radius: var(--radius-md);
+      position: relative;
+      box-shadow: var(--shadow-hover);
+    }
+    .book-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .book-meta h1 {
+      margin-bottom: 16px;
+    }
+    .book-meta h3 {
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+    .book-meta p {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+    .detail-item span {
+      display: block;
+    }
+    .detail-item .label {
+      color: var(--text-tertiary);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .detail-item .value {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    .site-nav-simple {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 5%;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .site-nav-simple a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
+    .logo-simple { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; }
+  </style>
+</head>
+<body class="premium-layout">
+  <header class="site-nav-simple">
+    <a href="index.html" class="logo-simple">Written by Unknown Author</a>
+    <nav class="nav-links" style="display:flex; gap: 32px;">
+      <a href="books.html">Collection</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="header-actions" style="display:flex; gap: 24px; align-items:center;">
+      <a href="search.html">Search</a>
+      <a href="cart.html" class="btn-premium secondary" style="padding: 8px 16px;">Cart (0)</a>
+    </div>
+  </header>
+
+  <main class="premium-main">
+    <div class="book-details-container gsap-reveal">
+      <div class="hero-mockup">
+        <!-- 3D Book Mockup Placeholder -->
+      </div>
+      <div class="book-meta">
+        <div class="status-badge">Coming Soon</div>
+        <h1>Not Yet Published</h1>
+        <h3>by Unknown Author</h3>
+        <p>Every unforgettable story begins as an idea. This title is currently in development and will become available after our official launch.</p>
+        
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="label">Release Date</span>
+            <span class="value">To Be Announced</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Price</span>
+            <span class="value">Coming Soon</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Availability</span>
+            <span class="value" style="color: var(--wood-accent-dark);">Unavailable</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+          <button class="btn-premium primary coming-soon-trigger" style="flex: 1; min-width: 140px;">Coming Soon</button>
+          <button class="btn-premium secondary coming-soon-trigger" style="flex: 1; min-width: 140px;">Notify Me</button>
+          <button class="btn-premium secondary coming-soon-trigger" style="flex: 1; min-width: 140px;">Add to Cart</button>
+          <button class="btn-premium secondary" style="min-width: 60px;">♡</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/premium-interactions.js"></script>
+</body>
+</html>

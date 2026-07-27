@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Written by Unknown Author</title>
+  <link rel="stylesheet" href="styles/premium-theme.css">
+  <style>
+    .cart-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 48px;
+    }
+    @media (max-width: 900px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cart-header {
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .cart-item {
+      display: flex;
+      gap: 24px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 32px;
+    }
+    .cart-item-cover {
+      width: 120px;
+      aspect-ratio: 2/3;
+      background: var(--surface-gray);
+      border-radius: var(--radius-sm);
+    }
+    .cart-item-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .order-summary {
+      background: var(--surface-gray);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .pre-launch-notice {
+      background: rgba(212, 175, 106, 0.1);
+      padding: 16px 24px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 24px;
+      color: var(--wood-accent-dark);
+      font-size: 0.95rem;
+      border: 1px solid rgba(212, 175, 106, 0.2);
+    }
+    /* Minimal header again */
+    .site-nav-simple {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 5%;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .site-nav-simple a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .logo-simple {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+  </style>
+</head>
+<body class="premium-layout">
+  <header class="site-nav-simple">
+    <a href="index.html" class="logo-simple">Written by Unknown Author</a>
+    <nav class="nav-links" style="display:flex; gap: 32px;">
+      <a href="books.html">Collection</a>
+      <a href="categories.html">Categories</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="header-actions" style="display:flex; gap: 24px; align-items:center;">
+      <a href="search.html">Search</a>
+      <a href="cart.html" class="btn-premium secondary" style="padding: 8px 16px;">Cart (1)</a>
+    </div>
+  </header>
+
+  <main class="premium-main gsap-reveal">
+    <div class="cart-header">
+      <h1>Your Cart</h1>
+    </div>
+
+    <div class="cart-container">
+      <div class="cart-items">
+        <div class="cart-item">
+          <div class="cart-item-cover"></div>
+          <div class="cart-item-details">
+            <div class="status-badge" style="width: max-content;">Coming Soon</div>
+            <h3 style="margin-bottom:8px;">Not Yet Published</h3>
+            <p style="margin-bottom:8px; font-size:0.9rem;">Unknown Author</p>
+            <p style="margin-bottom:16px; color:var(--text-tertiary);">Price: Coming Soon</p>
+            <p style="font-size: 0.9rem;">Quantity: 1</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-summary-col">
+        <div class="pre-launch-notice">
+          <strong>Store Launching Soon</strong><br>
+          Our bookstore is preparing its very first collection. Purchasing will become available after launch.
+        </div>
+        <div class="order-summary">
+          <h3 style="margin-bottom:24px;">Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>Coming Soon</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Calculated at Launch</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <span>Coming Soon</span>
+          </div>
+          <button class="btn-premium primary coming-soon-trigger" style="width: 100%; margin-top: 32px; padding: 18px; font-size:1.1rem; border-radius: 40px; background: #cccccc; color: #666; cursor: not-allowed;" disabled>
+            Available After Launch
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/premium-interactions.js"></script>
+</body>
+</html>
