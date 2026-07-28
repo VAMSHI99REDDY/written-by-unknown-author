@@ -10,7 +10,7 @@
 
     const frameCount = 98;
     const currentFrame = index => (
-        `public/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`
+        `frames/ezgif-frame-${(index + 1).toString().padStart(3, '0')}.jpg`
     );
 
     const images = [];
