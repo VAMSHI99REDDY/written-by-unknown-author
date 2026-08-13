@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js-enabled');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stories Not by an Author — Stories Discover Their Readers</title>
+<meta name="keywords" content="stories, author, independent authors, books, cinematic bookstore, read online, buy books">
+<meta property="og:title" content="Stories Not by an Author — Stories Discover Their Readers">
+<meta property="og:description" content="A cinematic bookstore for independent authors. Browse, discover, and buy books that found their readers the hard way — one page at a time.">
+<meta property="og:image" content="assets/logo/logo.png">
+<link rel="icon" href="assets/logo/logo.png" type="image/png">
+<meta name="description" content="A cinematic bookstore for independent authors. Browse, discover, and buy books that found their readers the hard way — one page at a time.">
+<meta name="theme-color" content="#0d0906">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/cinematic.css">
+<style>
+:root{
+  --bg:#0d0906;
+  --wood:#6b4226;
+  --wood-deep:#2c1c11;
+  --panel:#1b140d;
+  --panel-2:#241a10;
+  --gold:#d4af6a;
+  --gold-bright:#f0c987;
+  --amber:#ff9d47;
+  --cream:#f3ead8;
+  --white:#fdfbf5;
+  --ink:#ece1cd;
+  --ink-dim:#b5a68c;
+  --line:rgba(243,234,216,0.1);
+  --display:'Playfair Display',serif;
+  --body:'Inter',sans-serif;
+  --mono:'Space Grotesk',sans-serif;
+  --ease:cubic-bezier(.16,.84,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:var(--bg);}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+@media (max-width:900px){body{cursor:auto;}}
+::selection{background:var(--amber);color:var(--bg);}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;}
+img{max-width:100%;display:block;}
+.container{max-width:1360px;margin:0 auto;padding:0 48px;}
+@media (max-width:700px){.container{padding:0 22px;}}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+section{position:relative;}
+.section-pad{padding:80px 0;}
+@media (max-width:700px){.section-pad{padding:50px 0;}}
+.section-head{max-width:700px;margin-bottom:36px;}
+.section-head h2{font-family:var(--display);font-size:clamp(32px,4.6vw,58px);line-height:1.08;color:var(--white);margin-top:20px;font-weight:600;}
+.section-head p{margin-top:20px;font-size:16.5px;color:var(--ink-dim);line-height:1.7;max-width:520px;}
+
+/* cursor */
+#cursor-glow{position:fixed;top:0;left:0;width:440px;height:440px;border-radius:50%;pointer-events:none;z-index:9998;background:radial-gradient(circle,rgba(255,157,71,0.15) 0%,rgba(255,157,71,0) 70%);transform:translate(-50%,-50%);}
+#cursor-dot{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;background:var(--gold-bright);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+@media (max-width:900px){#cursor-glow,#cursor-dot{display:none;}}
+#progress{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--wood),var(--gold-bright));z-index:10000;}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:900;padding:26px 0;transition:padding .4s var(--ease),background .4s var(--ease);}
+header.scrolled{padding:16px 0;background:rgba(13,9,6,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+nav{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:var(--display);font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.logo .by{color:var(--ink-dim);font-style:italic;font-weight:400;font-size:14px;}
+.logo .mark{color:var(--gold-bright);}
+.logo-img{width:28px;height:28px;border-radius:50%;object-fit:cover;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-links a{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#1a120c;position:relative;font-weight:600;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:#1a120c;transition:width .35s var(--ease);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{color:#000;}
+.nav-cta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:11px 22px;border:1px solid #1a120c;border-radius:30px;color:#1a120c!important;font-weight:600;}
+.nav-cta:hover{background:#1a120c;color:var(--cream)!important;}
+
+header.scrolled .nav-links a{color:var(--ink-dim);font-weight:400;}
+header.scrolled .nav-links a::after{background:var(--gold-bright);}
+header.scrolled .nav-links a:hover{color:var(--cream);}
+header.scrolled .nav-cta{border-color:var(--gold);color:var(--cream)!important;font-weight:400;}
+header.scrolled .nav-cta:hover{background:var(--gold);color:var(--bg)!important;}
+header.scrolled .logo, header.scrolled .logo .by{color:var(--cream)!important;}
+header.scrolled .logo .by{color:var(--ink-dim)!important;}
+
+.burger{display:none;width:26px;height:18px;position:relative;}
+.burger span{position:absolute;left:0;width:100%;height:1px;background:var(--cream);}
+.burger span:nth-child(1){top:0;}.burger span:nth-child(2){top:8px;}.burger span:nth-child(3){top:16px;}
+@media (max-width:860px){.nav-links{display:none;}.burger{display:block;}}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:17px 32px;border-radius:40px;transition:transform .2s var(--ease);}
+.btn-primary{background:linear-gradient(135deg,var(--wood),var(--wood-deep));color:var(--cream);box-shadow:0 14px 40px -14px rgba(107,66,38,.8);border:1px solid rgba(212,175,106,.35);}
+.btn-primary:hover{box-shadow:0 14px 46px -10px rgba(255,157,71,.4);}
+.btn-ghost{border:1px solid rgba(243,234,216,.3);color:var(--cream);}
+.btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-bright);}
+.btn-sm{padding:11px 20px;font-size:11px;border-radius:30px;}
+.btn-arrow{transition:transform .3s var(--ease);}
+.btn:hover .btn-arrow{transform:translateX(4px);}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:100vh;min-height:760px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.hero-bg canvas{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(0.9);}
+.hero-scrim{display:none;}
+.hero-vignette{display:none;}
+#dust{position:absolute;inset:0;z-index:2;pointer-events:none;}
+.dust-mote{position:absolute;border-radius:50%;background:var(--gold-bright);opacity:0;filter:blur(.3px);}
+
+/* 3D Cinematic Hero Updates */
+.hero-wrapper { height: 600vh; position: relative; }
+.hero-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+
+.hero-inner{position:relative;z-index:5;padding-bottom:100px;transition:opacity 0.5s var(--ease);}
+.hero-eyebrow{justify-content:center;margin-bottom:22px;}
+.hero-eyebrow::before{display:none;}
+.hero h1{font-family:var(--display);font-size:clamp(42px,7.6vw,108px);line-height:.98;text-align:center;font-weight:700;color:var(--white);letter-spacing:-.01em;text-shadow:0 20px 60px rgba(0,0,0,.6);}
+.hero h1 .script{font-style:italic;color:var(--gold-bright);font-weight:500;}
+.hero-sub{text-align:center;max-width:520px;margin:26px auto 0;font-size:18px;line-height:1.6;color:var(--ink);font-weight:300;font-family:var(--display);font-style:italic;}
+.hero-ctas{display:flex;gap:20px;justify-content:center;margin-top:42px;}
+@media (max-width:600px){.hero-ctas{flex-direction:column;align-items:center;}}
+.scroll-indicator{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-indicator .arrow{font-size:16px;color:var(--gold-bright);animation:bob 1.8s infinite ease-in-out;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+.scroll-indicator span{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-dim);}
+
+/* ===== EXTRACTION PINNED SCENE ===== */
+.extract-scene{height:340vh;position:relative;background:var(--bg);}
+.extract-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.extract-bgimg{position:absolute;inset:0;z-index:0;}
+.extract-bgimg img{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.85);}
+.extract-scrim{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(13,9,6,0.15),rgba(13,9,6,.92) 78%);}
+.spotlight{position:absolute;z-index:2;width:640px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,196,120,0.22) 0%,rgba(255,196,120,0) 68%);
+  left:50%;top:50%;transform:translate(-50%,-50%);}
+.extract-stage{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:70px;width:100%;max-width:1100px;padding:0 30px;}
+@media (max-width:860px){.extract-stage{flex-direction:column;gap:34px;}}
+.extract-caption{position:absolute;top:14%;left:50%;transform:translateX(-50%);z-index:4;text-align:center;width:100%;}
+.extract-caption .eyebrow{justify-content:center;}
+.extract-caption .eyebrow::before{display:none;}
+.extract-caption h3{font-family:var(--display);font-size:clamp(24px,3.4vw,40px);color:var(--white);margin-top:14px;font-style:italic;font-weight:500;}
+.book-stage-3d{perspective:1400px;}
+.exhibit-book{
+  width:230px;height:340px;border-radius:3px 10px 10px 3px;position:relative;
+  box-shadow:0 50px 90px -20px rgba(0,0,0,.8), 0 0 60px rgba(255,157,71,0.12);
+  transform-style:preserve-3d;padding:26px 20px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.exhibit-book::before{content:'';position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent);}
+.exhibit-book::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.12),transparent 50%);border-radius:inherit;}
+.exhibit-book .g-tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8);}
+.exhibit-book .ex-title{font-family:var(--display);font-weight:700;font-size:24px;color:#fff;line-height:1.15;}
+.exhibit-book .ex-author{font-size:11px;color:rgba(255,255,255,.75);margin-top:6px;}
+.particle-burst{position:absolute;inset:-40px;pointer-events:none;z-index:2;}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold-bright);opacity:0;}
+
+.product-card{
+  width:290px;background:rgba(36,26,16,.55);border:1px solid rgba(212,175,106,.3);border-radius:20px;padding:26px;
+  backdrop-filter:blur(16px);opacity:0;
+}
+.product-card .p-rank{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold-bright);text-transform:uppercase;}
+.product-card h4{font-family:var(--display);font-size:22px;color:var(--white);margin-top:10px;font-weight:600;}
+.product-card .p-author{font-size:13px;color:var(--ink-dim);margin-top:4px;}
+.product-card .p-stars{color:var(--gold-bright);font-size:13px;margin-top:12px;letter-spacing:2px;display:block;}
+.product-card .p-price-row{display:flex;align-items:baseline;gap:10px;margin-top:16px;}
+.product-card .p-price{font-family:var(--mono);font-size:22px;color:var(--white);font-weight:700;}
+.product-card .p-old{font-family:var(--mono);font-size:14px;color:var(--ink-dim);text-decoration:line-through;}
+.product-card .p-off{font-family:var(--mono);font-size:11px;background:var(--wood);color:var(--cream);padding:3px 9px;border-radius:20px;}
+.product-card .p-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.product-card .p-btns .btn{flex:1;justify-content:center;padding:12px 14px;font-size:10.5px;}
+.product-card .p-icon-row{display:flex;gap:10px;margin-top:10px;}
+.picon{flex:1;text-align:center;padding:10px;border:1px solid var(--line);border-radius:30px;font-size:12px;color:var(--ink-dim);transition:border-color .3s,color .3s;}
+.picon:hover{border-color:var(--gold-bright);color:var(--gold-bright);}
+
+.shelf-nav{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:26px;}
+.shelf-arrow{width:48px;height:48px;border-radius:50%;border:1px solid rgba(243,234,216,.3);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--cream);transition:all .3s var(--ease);}
+.shelf-arrow:hover{border-color:var(--gold-bright);color:var(--gold-bright);background:rgba(212,175,106,.1);}
+.shelf-dots{display:flex;gap:8px;}
+.shelf-dot{width:6px;height:6px;border-radius:50%;background:var(--ink-dim);opacity:.5;transition:all .3s;}
+.shelf-dot.active{background:var(--gold-bright);opacity:1;width:20px;border-radius:4px;}
+
+/* ===== BESTSELLERS SWIPER ===== */
+.bs-wrap .swiper{padding:20px 4px 50px;overflow:visible;}
+.bs-card{background:linear-gradient(160deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .45s var(--ease),box-shadow .45s var(--ease);}
+.swiper-slide:hover .bs-card{transform:translateY(-10px);box-shadow:0 40px 70px -24px rgba(0,0,0,.6),0 0 50px rgba(212,175,106,.12);}
+.bs-cover{width:100%;aspect-ratio:2/3;max-height:280px;border-radius:5px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px -14px rgba(0,0,0,.7);position:relative;overflow:hidden;margin-bottom:16px;}
+.bs-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.12),transparent 45%);}
+.bs-discount{align-self:flex-start;font-family:var(--mono);font-size:9.5px;background:var(--wood);color:var(--cream);padding:3px 9px;border-radius:20px;}
+.bs-cover .t{font-family:var(--display);font-weight:700;font-size:16px;color:#fff;}
+.bs-cover .a{font-size:10px;color:rgba(255,255,255,.7);margin-top:3px;}
+.bs-meta-row{display:flex;justify-content:space-between;align-items:center;}
+.bs-stars{color:var(--gold-bright);font-size:12px;}
+.bs-price{font-family:var(--mono);font-size:14px;color:var(--white);font-weight:700;}
+.bs-price .old{color:var(--ink-dim);text-decoration:line-through;font-size:11px;margin-right:6px;font-weight:400;}
+.bs-actions{display:flex;gap:8px;margin-top:14px;}
+.bs-actions button{flex:1;padding:10px;border-radius:24px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);color:var(--ink-dim);transition:all .3s var(--ease);}
+.bs-actions button.buy{background:var(--wood);border-color:var(--wood);color:var(--cream);}
+.bs-actions button:hover{border-color:var(--gold-bright);color:var(--gold-bright);}
+.bs-actions button.buy:hover{color:var(--cream);box-shadow:0 0 20px rgba(255,157,71,.35);}
+.swiper-button-next,.swiper-button-prev{color:var(--gold-bright)!important;}
+.swiper-pagination-bullet{background:var(--ink-dim)!important;opacity:.5;}
+.swiper-pagination-bullet-active{background:var(--gold-bright)!important;opacity:1;}
+
+/* ===== CATEGORIES ===== */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+@media (max-width:900px){.cat-grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:600px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+.cat-tile{background:var(--bg);padding:38px 26px;display:flex;flex-direction:column;gap:14px;transition:background .4s var(--ease);position:relative;overflow:hidden;}
+.cat-tile::before{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 30% 20%,rgba(212,175,106,.25),transparent 60%);transition:opacity .4s var(--ease);}
+.cat-tile:hover::before{opacity:1;}
+.cat-tile:hover{background:var(--panel-2);}
+.cat-icon{font-family:var(--display);font-style:italic;font-size:28px;color:var(--gold-bright);position:relative;}
+.cat-tile h4{font-family:var(--display);font-size:18px;color:var(--white);position:relative;font-weight:600;}
+
+/* ===== ABOUT / TIMELINE + COUNTERS ===== */
+.about-wrap{background:var(--panel);}
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+@media (max-width:900px){.about-split{grid-template-columns:1fr;gap:40px;}}
+.mission-list{margin-top:36px;display:flex;flex-direction:column;gap:26px;}
+.mission-item{display:flex;gap:18px;}
+.mission-item .mi-num{font-family:var(--mono);font-size:12px;color:var(--gold-bright);padding-top:4px;flex:none;width:26px;}
+.mission-item h5{font-family:var(--display);font-size:18px;color:var(--white);font-weight:600;}
+.mission-item p{font-size:14px;color:var(--ink-dim);margin-top:6px;line-height:1.6;}
+.stats-grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;align-content:start;}
+.stat2{border-top:1px solid var(--line);padding-top:20px;}
+.stat2 .num{font-family:var(--display);font-size:clamp(34px,4vw,52px);color:var(--white);font-weight:700;}
+.stat2 .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-top:6px;}
+
+/* ===== WHY CHOOSE US ===== */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border-radius:16px;overflow:hidden;}
+@media (max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+.why-feat{background:var(--bg);padding:34px 24px;transition:background .3s var(--ease);}
+.why-feat:hover{background:var(--panel-2);}
+.why-feat .wf-icon{font-size:20px;color:var(--gold-bright);}
+.why-feat h4{font-family:var(--display);font-size:17px;margin-top:14px;color:var(--white);font-weight:600;}
+.why-feat p{font-size:13px;color:var(--ink-dim);margin-top:8px;line-height:1.55;}
+
+/* ===== HOW IT WORKS ===== */
+.hiw-wrap{background:var(--panel);}
+.timeline{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(3, 1fr);gap:40px 30px;}
+@media (max-width:900px){.timeline{grid-template-columns:repeat(2, 1fr);}}
+@media (max-width:600px){.timeline{grid-template-columns:1fr;}}
+.tl-item{position:relative;padding:24px;background:var(--line);border-radius:16px;}
+.tl-item h4{font-family:var(--display);font-size:20px;color:var(--white);font-weight:600;}
+.tl-item .step-label{font-family:var(--mono);font-size:11px;color:var(--gold-bright);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:block;}
+.tl-item p{color:var(--ink-dim);margin-top:8px;font-size:13.5px;line-height:1.55;}
+
+/* ===== AUTHOR CTA STRIP ===== */
+.author-strip{background:linear-gradient(120deg,var(--wood-deep),var(--bg) 65%);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.author-btn-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;}
+
+/* ===== COMMUNITY VOICES MARQUEE ===== */
+.testi-marquee-container {
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-top: 40px;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.testi-marquee-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: scroll-marquee 40s linear infinite;
+}
+.testi-marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes scroll-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 12px)); }
+}
+.testi-card{width: 320px; flex: none; background:rgb(255 249 245 / 92%);border:1px solid rgba(0,0,0,0.1);backdrop-filter:blur(12px);border-radius:18px;padding:32px;transition:transform 0.4s var(--ease),box-shadow 0.4s var(--ease);}
+.testi-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 15px 30px rgba(0,0,0,0.1),0 0 40px rgba(0,0,0,0.05);}
+.testi-card .t-stars{margin-bottom:16px;display:block;color:var(--gold-bright);}
+.testi-card p{font-family:var(--display);font-style:italic;font-size:16px;line-height:1.6;color:#222;}
+.testi-who{display:flex;align-items:center;gap:12px;margin-top:24px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--wood),var(--gold-bright));}
+.testi-who .name{font-size:13px;color:#000;font-weight:600;}
+.testi-who .role{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+
+.community-cta{text-align:center;margin-top:80px;}
+.community-cta h3{font-family:var(--display);font-size:28px;color:var(--white);margin-bottom:12px;}
+.community-cta p{color:var(--ink-dim);margin-bottom:24px;font-size:15px;}
+
+/* ===== FAQ ===== */
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-family:var(--display);font-size:19px;color:var(--white);text-align:left;font-weight:500;}
+.faq-q .plus{font-size:20px;color:var(--gold-bright);transition:transform .35s var(--ease);flex:none;margin-left:20px;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease);}
+.faq-a p{padding-bottom:24px;color:var(--ink-dim);font-size:14.5px;line-height:1.7;max-width:640px;}
+
+/* ===== NEWSLETTER ===== */
+.news-card{background:linear-gradient(155deg,rgba(107,66,38,.28),rgba(243,234,216,.03));border:1px solid rgba(212,175,106,.28);border-radius:26px;padding:70px 60px;text-align:center;position:relative;overflow:hidden;backdrop-filter:blur(10px);}
+@media (max-width:700px){.news-card{padding:48px 26px;}}
+.news-card h2{font-family:var(--display);font-size:clamp(28px,4vw,44px);color:var(--white);font-weight:600;}
+.news-card p{color:var(--ink-dim);margin-top:16px;}
+.news-form{display:flex;gap:12px;max-width:440px;margin:32px auto 0;position:relative;}
+@media (max-width:500px){.news-form{flex-direction:column;}}
+.news-form input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:30px;padding:15px 22px;color:var(--white);font-family:var(--body);font-size:14px;}
+.news-form input::placeholder{color:var(--ink-dim);}
+.news-form input:focus{outline:none;border-color:var(--gold-bright);}
+.news-form button{background:var(--wood);color:var(--cream);padding:15px 28px;border-radius:30px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:box-shadow .3s var(--ease);}
+.news-form button:hover{box-shadow:0 0 30px rgba(255,157,71,.4);}
+.news-success{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:30px;opacity:0;pointer-events:none;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);}
+
+/* ===== FOOTER ===== */
+footer{padding:70px 0 40px;background:rgb(255 249 245 / 92%);border-top:1px solid rgba(0,0,0,0.1);}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;}
+.foot-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#555;margin-bottom:18px;}
+.foot-col a{display:block;font-size:13.5px;color:#000;margin-bottom:11px;position:relative;width:fit-content;}
+.foot-col a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--gold-bright);transition:width .3s var(--ease);}
+.foot-col a:hover::after{width:100%;}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:60px;flex-wrap:wrap;gap:20px;}
+.foot-bottom .copy{font-size:12px;color:#555;}
+.socials{display:flex;gap:20px;}
+.socials a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#555;}
+.socials a:hover{color:#000;}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+
+/* cover palettes */
+.c1{background:linear-gradient(155deg,#7a4a26,#2c1c11);}
+.c2{background:linear-gradient(155deg,#1c2e2a,#0a1412);}
+.c3{background:linear-gradient(155deg,#5c1414,#1c0505);}
+.c4{background:linear-gradient(155deg,#2b2210,#120e05);}
+.c5{background:linear-gradient(155deg,#123048,#050d15);}
+.c6{background:linear-gradient(155deg,#3a1730,#150710);}
+.c-enemy{background-image:url('assets/images/books/coverpage.png') !important;background-size:contain !important;background-position:center !important;background-repeat:no-repeat !important;background-color:#f6f2eb !important;}
+.exhibit-book.c-enemy * {display:none !important;}
+.bs-cover.c-enemy * {display:none !important;}
+
+/* ================= CINEMATIC TEXT ANIMATIONS =================
+   Moved to css/cinematic.css — loaded in <head> above.
+   ============================================================== */
+</style>
+</head>
+<body>
+
+<div id="cursor-glow"></div>
+<div id="cursor-dot"></div>
+<div id="progress"></div>
+
+<header id="siteHeader">
+  <div class="container">
+    <nav>
+      <a href="#hero" class="logo"><img src="assets/images/logo/logo.jpeg" alt="Logo" class="logo-img">Stories<span class="by">not by an</span><span class="mark">Author</span></a>
+      <div class="nav-links">
+        <a href="pages/books.html" class="nav-item-reveal delay-80">Collection</a>
+        <a href="pages/categories.html" class="nav-item-reveal delay-160">Categories</a>
+        <a href="pages/about.html" class="nav-item-reveal delay-240">About</a>
+        <a href="pages/search.html" class="nav-item-reveal delay-320">Search</a>
+        <a href="pages/cart.html" class="nav-cta nav-item-reveal delay-400">Cart (0)</a>
+      </div>
+      <div class="burger"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero-wrapper" id="hero-wrapper">
+  <div class="hero-sticky hero" id="hero">
+    <div class="hero-bg"><canvas id="hero-seq-canvas"></canvas></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-vignette"></div>
+    <div id="dust"></div>
+    <div class="hero-inner container" id="hero-inner">
+
+      <div class="hero-ctas">
+        <a href="#bestsellers" class="btn btn-primary magnetic">Explore Books <span class="btn-arrow">→</span></a>
+        <a href="#authors" class="btn btn-ghost magnetic">Become a Storyteller</a>
+      </div>
+    </div>
+    <div class="scroll-indicator" id="hero-scroll-indicator"><span>Scroll to Begin</span><div class="arrow">↓</div></div>
+  </div>
+</section>
+
+<!-- ============ MAGICAL EXTRACTION ============ -->
+<section class="featured-book-section" id="extract" style="width: 100%; height: 400vh; position: relative; overflow: clip; padding: 0; margin: 0; background-color: #f0eae1; border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05);">
+  <div class="extract-sticky-wrap" style="position: sticky; top: 0; height: 100vh; overflow: hidden; width: 100%;">
+    <!-- Full Screen Background Image (aligned right, scaled to fit height without cropping) -->
+    <img src="assets/images/books/book.png" alt="The Enemy" style="position: absolute; right: 0; top: 0; height: 100%; width: auto; object-fit: contain; display: block; z-index: 0; pointer-events: none;">
+    
+    <!-- Soft Gradient Blend to hide any image edge seam -->
+    <div style="position: absolute; inset: 0; background: linear-gradient(to right, #f0eae1 0%, #f0eae1 25%, rgba(240,234,225,0) 55%); pointer-events: none; z-index: 1;"></div>
+    
+    <!-- Overlay Content -->
+    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; padding: 0 0 0 6%; box-sizing: border-box; z-index: 2;">
+      <div style="max-width: 500px; width: 42%; height: 100%; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: 40px 0;">
+        
+        <!-- Title -->
+        <h2 class="enemy-title" style="font-family: var(--font-serif); font-size: clamp(2rem, 3.2vw, 2.6rem); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; margin: 0; color: #1a120c; line-height: 1.0;">The Enemy</h2>
+        
+        <!-- Divider 1 -->
+        <div class="enemy-divider" style="display: flex; align-items: center; width: 100%; margin: 10px 0;">
+          <span style="flex: 1; height: 1px; background: rgba(26,18,12,0.12);"></span>
+          <span class="enemy-diamond" style="margin: 0 8px; color: var(--gold-bright); font-size: 8px;">◆</span>
+          <span style="flex: 1; height: 1px; background: rgba(26,18,12,0.12);"></span>
+        </div>
+        
+        <!-- Tagline / Quote -->
+        <p class="enemy-quote" style="font-family: var(--font-serif); font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.35; color: #1a120c; font-weight: 500; margin: 0;">
+          <span style="display:inline-block;" class="enemy-word">He</span> <span style="display:inline-block;" class="enemy-word">blamed</span> <span style="display:inline-block;" class="enemy-word">the</span> <span style="display:inline-block;" class="enemy-word">world.</span> <span style="display:inline-block;" class="enemy-word">His</span> <span style="display:inline-block;" class="enemy-word">friends.</span> <span style="display:inline-block;" class="enemy-word">Fate.</span> <br>
+          <span style="display:inline-block;" class="enemy-word">Until</span> <span style="display:inline-block;" class="enemy-word">he</span> <span style="display:inline-block;" class="enemy-word">met</span> <span style="display:inline-block;" class="enemy-word">the</span> <span style="display:inline-block;" class="enemy-word">one</span> <span style="display:inline-block;" class="enemy-word">enemy</span> <br>
+          <span style="display:inline-block;" class="enemy-word">he</span> <span style="display:inline-block;" class="enemy-word">had</span> <span style="display:inline-block;" class="enemy-word">never</span> <span style="display:inline-block;" class="enemy-word" style="color: var(--gold-bright); font-style: italic;">dared</span> <span style="display:inline-block;" class="enemy-word" style="color: var(--gold-bright); font-style: italic;">to</span> <span style="display:inline-block;" class="enemy-word" style="color: var(--gold-bright); font-style: italic;">face.</span>
+        </p>
+        
+        <!-- Divider 2 -->
+        <div class="enemy-divider" style="display: flex; align-items: center; width: 100%; margin: 10px 0;">
+          <span style="flex: 1; height: 1px; background: rgba(26,18,12,0.12);"></span>
+          <span class="enemy-diamond" style="margin: 0 8px; color: var(--gold-bright); font-size: 8px;">◆</span>
+          <span style="flex: 1; height: 1px; background: rgba(26,18,12,0.12);"></span>
+        </div>
+        
+        <!-- Story Description -->
+        <p class="enemy-desc" style="font-family: var(--font-sans); font-size: clamp(0.72rem, 0.95vw, 0.82rem); line-height: 1.5; color: #4a3f35; margin: 0 0 8px 0; font-weight: 400;">
+          A gripping story of ambition, betrayal, failure, and self-discovery. When Krish loses everything he worked for, he begins searching for the person responsible. But his greatest realization comes when he discovers that the enemy he has been fighting all along may not be someone else—it may be <strong>himself</strong>.
+        </p>
+        
+        <p class="enemy-italic" style="font-family: var(--font-serif); font-size: clamp(0.8rem, 1.1vw, 0.92rem); line-height: 1.4; color: var(--gold-bright); font-style: italic; font-weight: 700; margin: 0;">
+          <strong>A story about confronting your past, taking responsibility, and finding the strength to change.</strong>
+        </p>
+        
+        <!-- CTA Button -->
+        <div style="margin: 12px 0 6px 0;">
+          <a href="pages/book-details.html" class="btn-premium primary enemy-btn" style="display: inline-block; background: #1a120c; color: #fff; text-decoration: none; padding: 10px 24px; border-radius: 4px; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; text-align: center;">View Book Details <span class="btn-arrow" style="margin-left: 6px;">→</span></a>
+        </div>
+        
+        <!-- Divider 3 -->
+        <div class="enemy-divider" style="display: flex; align-items: center; width: 100%; margin: 10px 0;">
+          <span style="flex: 1; height: 1px; background: rgba(26,18,12,0.12);"></span>
+          <span class="enemy-diamond" style="margin: 0 8px; color: var(--gold-bright); font-size: 8px;">◆</span>
+          <span style="flex: 1; height: 1px; background: rgba(26,18,12,0.12);"></span>
+        </div>
+        
+        <!-- Signature Footer -->
+        <div class="enemy-footer" style="font-family: var(--mono); font-size: clamp(8px, 0.9vw, 10px); letter-spacing: 0.25em; text-transform: uppercase; color: #8a7a6e; font-weight: 500; margin: 0;">
+          STORIES NOT BY AN AUTHOR
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BESTSELLERS ============ -->
+<section class="section-pad bs-wrap" id="bestsellers" style="background: rgb(255 249 245 / 92%);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color: #444;">Most selling this week</div>
+      <h2 style="color: #000;">Readers keep coming back for these.</h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="swiper bsSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="bs-card">
+            <div class="bs-cover c-enemy">
+              <span class="bs-discount" style="background: #a98467; color: #fff;">Most Selling Book</span>
+              <div>
+                <div class="t">The Enemy</div>
+                <div class="a">Unknown Author</div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="bs-stars">★★★★★</span>
+                <div style="display: flex; align-items: baseline; gap: 8px;">
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--ink-dim); text-decoration: line-through; font-weight: 400;">₹832</span>
+                  <span style="font-family: var(--mono); font-size: 18px; color: var(--gold-bright); font-weight: 700;">₹499</span>
+                </div>
+              </div>
+              <!-- Premium Offer Badge -->
+              <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(212, 175, 106, 0.1); border: 1px solid rgba(212, 175, 106, 0.25); border-radius: 6px; padding: 6px 10px; margin-top: 4px;">
+                <div style="font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.05em; text-transform: uppercase;">40% OFF</div>
+                <div style="font-family: var(--mono); font-size: 8px; font-weight: 600; color: var(--cream); letter-spacing: 0.1em; text-transform: uppercase;">First 10 Orders Only</div>
+              </div>
+            </div>
+            <div class="bs-actions" style="margin-top: 10px;">
+              <button class="buy" style="flex: 1;">Add to Cart</button>
+              <button class="buy" style="flex: 1;">Notify Me</button>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c5"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c6"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+        <div class="swiper-slide"><div class="bs-card"><div class="bs-cover c2"><span class="bs-discount">Upcoming</span><div><div class="t">Not Yet Published</div><div class="a">Unknown Author</div></div></div><div class="bs-meta-row"><span class="bs-stars">★★★★★</span><span class="bs-price"><span class="old"></span>Coming Soon</span></div><div class="bs-actions"><button>Coming Soon</button><button class="buy">Notify Me</button></div></div></div>
+      </div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section-pad hiw-wrap">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>From shelf to doorstep.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><span class="step-label">Step 01</span><h4>Browse Books</h4><p>Explore genres, bestsellers, and hidden gems across the shelf.</p></div>
+      <div class="tl-item"><span class="step-label">Step 02</span><h4>Choose Your Favorite</h4><p>Read the sample, check the reviews, trust your instinct.</p></div>
+      <div class="tl-item"><span class="step-label">Step 03</span><h4>Add to Cart</h4><p>Digital, physical, or both — your call.</p></div>
+      <div class="tl-item"><span class="step-label">Step 04</span><h4>Secure Checkout</h4><p>Cards, UPI, and wallets, all encrypted end to end.</p></div>
+      <div class="tl-item"><span class="step-label">Step 05</span><h4>Track Your Order</h4><p>Watch it move from Confirmed to Out for Delivery in real time.</p></div>
+      <div class="tl-item"><span class="step-label">Step 06</span><h4>Delivered to Your Doorstep</h4><p>Or downloaded straight to your library. Either way, it's yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTHOR CTA ============ -->
+<section class="section-pad author-strip" id="authors" style="background: rgb(255 249 245 / 92%); border-top: 1px solid rgba(0,0,0,0.05); border-bottom: 1px solid rgba(0,0,0,0.05);">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color: #444;">For writers</div>
+      <h2 style="color: #000;">Every great story<br>starts exactly here.</h2>
+      <p style="color: #333;">No agent. No gatekeeper. Just your manuscript and a shelf full of readers looking for something new.</p>
+    </div>
+    <div class="author-btn-grid reveal-up">
+      <a href="#newsletter" class="btn btn-primary magnetic">Publish Your Story <span class="btn-arrow">→</span></a>
+      <a href="#newsletter" class="btn btn-ghost magnetic" style="color: #000; border-color: rgba(0,0,0,0.2);">Submit Manuscript</a>
+      <a href="#newsletter" class="btn btn-ghost magnetic" style="color: #000; border-color: rgba(0,0,0,0.2);">Become a Storyteller</a>
+      <a href="#newsletter" class="btn btn-ghost magnetic" style="color: #000; border-color: rgba(0,0,0,0.2);">Upload Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY VOICES ============ -->
+<section class="section-pad">
+  <div class="container" style="max-width:1200px;">
+    <div class="section-head">
+      <div class="eyebrow">Voices Before Launch</div>
+      <h2>Community Voices</h2>
+      <p style="color: var(--ink-dim); max-width: 600px; margin: 16px auto 0;">See what early supporters, future readers, and aspiring authors are saying before our first collection arrives.</p>
+    </div>
+    <div class="testi-marquee-container">
+      <div class="testi-marquee-track">
+        <!-- ORIGINAL SET -->
+        <!-- Card 1 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"I've been waiting for a platform that discovers new voices instead of only promoting established authors. I can't wait for the first collection."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Future Reader</div><div class="role">Early Supporter</div></div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"The concept immediately caught my attention. I've already joined the waitlist and I'm excited to discover the very first stories."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Waitlist Member</div><div class="role">Launch Subscriber</div></div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"As an aspiring writer, I'm looking forward to author submissions opening. This feels like a platform built for storytellers."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Future Author</div><div class="role">Aspiring Storyteller</div></div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"The experience already feels premium. If the books are as thoughtfully crafted as the website, this will become one of my favorite places."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Community Member</div><div class="role">Founding Reader</div></div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"Every bestselling author was once unknown. I'm excited to see who I'll discover here."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Early Reader</div><div class="role">Founding Member</div></div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"I'm patiently waiting for launch day. The platform already feels unique and thoughtfully designed."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Launch Subscriber</div><div class="role">Community Member</div></div>
+          </div>
+        </div>
+        <!-- Card 7 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"This isn't just another bookstore. It feels like the beginning of a community where new stories finally get their chance."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Future Reader</div><div class="role">Early Supporter</div></div>
+          </div>
+        </div>
+        <!-- Card 8 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"I've signed up for launch notifications and can't wait to read the very first published story."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Waitlist Member</div><div class="role">Founding Reader</div></div>
+          </div>
+        </div>
+
+        <!-- DUPLICATE SET FOR SEAMLESS LOOP -->
+        <!-- Card 1 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"I've been waiting for a platform that discovers new voices instead of only promoting established authors. I can't wait for the first collection."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Future Reader</div><div class="role">Early Supporter</div></div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"The concept immediately caught my attention. I've already joined the waitlist and I'm excited to discover the very first stories."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Waitlist Member</div><div class="role">Launch Subscriber</div></div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"As an aspiring writer, I'm looking forward to author submissions opening. This feels like a platform built for storytellers."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Future Author</div><div class="role">Aspiring Storyteller</div></div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"The experience already feels premium. If the books are as thoughtfully crafted as the website, this will become one of my favorite places."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Community Member</div><div class="role">Founding Reader</div></div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"Every bestselling author was once unknown. I'm excited to see who I'll discover here."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Early Reader</div><div class="role">Founding Member</div></div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"I'm patiently waiting for launch day. The platform already feels unique and thoughtfully designed."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Launch Subscriber</div><div class="role">Community Member</div></div>
+          </div>
+        </div>
+        <!-- Card 7 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"This isn't just another bookstore. It feels like the beginning of a community where new stories finally get their chance."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Future Reader</div><div class="role">Early Supporter</div></div>
+          </div>
+        </div>
+        <!-- Card 8 -->
+        <div class="testi-card">
+          <span class="t-stars">★★★★★</span>
+          <p>"I've signed up for launch notifications and can't wait to read the very first published story."</p>
+          <div class="testi-who">
+            <div class="testi-avatar"></div>
+            <div><div class="name">Waitlist Member</div><div class="role">Founding Reader</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="community-cta reveal-up">
+      <h3>Be Part of Our First Chapter</h3>
+      <p>Join our growing community of readers and storytellers before our first collection officially launches.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="#newsletter" class="btn btn-primary magnetic">Join the Waitlist</a>
+        <a href="#authors" class="btn btn-ghost magnetic">Become a Storyteller</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="section-pad" style="padding-top:0;" id="newsletter">
+  <div class="container">
+    <div class="news-card reveal-up" style="background: rgb(255 249 245 / 92%); border: 1px solid rgba(0,0,0,0.1);">
+      <h2 style="color: #000;">Stay Updated</h2>
+      <p style="color: #333;">One email a week. New discoveries, never noise.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="you@example.com" required style="background: rgba(0,0,0,0.05); color: #000; border: 1px solid rgba(0,0,0,0.1);">
+        <button type="submit">Subscribe</button>
+        <div class="news-success" id="newsSuccess">Subscribed ✓ Welcome aboard.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col" style="max-width:280px;">
+        <a href="#hero" class="logo" style="margin-bottom:14px;display:inline-flex;color:#000;"><img src="assets/images/logo/logo.jpeg" alt="Logo" class="logo-img">Stories<span class="by" style="color:#555;">not by an</span><span class="mark" style="color:var(--wood-deep);">Author</span></a>
+        <p style="font-size:13px;color:#333;margin-top:14px;line-height:1.7;">Our first stories are arriving soon.</p>
+      </div>
+      <div class="foot-col"><h5>Links</h5><a href="pages/books.html">Upcoming Collection</a><a href="pages/contact.html">Become a Storyteller</a><a href="pages/notifications.html">Newsletter</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="pages/about.html">Roadmap</a><a href="pages/about.html">Community</a><a href="pages/contact.html">Contact</a></div>
+      <div class="foot-col"><h5>Support</h5><a href="pages/faq.html">FAQ</a><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="foot-bottom">
+      <div class="copy">© 2026 Stories Not by an Author. All rights reserved.</div>
+      <div class="socials"><a href="#">Instagram</a><a href="#">X</a><a href="#">Threads</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/utils/sequence.js?v=4"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* Lenis */
+let lenis;
+try{
+  lenis = new Lenis({ duration:1.15, easing:(t)=>Math.min(1,1.001-Math.pow(2,-10*t)), smoothWheel:true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time)=>{ lenis.raf(time*1000); });
+  gsap.ticker.lagSmoothing(0);
+}catch(e){ console.warn('Lenis init failed', e); }
+
+/* cursor */
+const glow=document.getElementById('cursor-glow'), dot=document.getElementById('cursor-dot');
+if(window.matchMedia('(min-width:901px)').matches){
+  window.addEventListener('mousemove',(e)=>{
+    gsap.to(glow,{x:e.clientX,y:e.clientY,duration:.6,ease:'power3.out'});
+    gsap.to(dot,{x:e.clientX,y:e.clientY,duration:.12});
+  });
+}
+
+/* progress bar */
+gsap.to('#progress',{width:'100%',ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
+
+/* header state */
+ScrollTrigger.create({start:80,end:99999,onUpdate:(self)=>{document.getElementById('siteHeader').classList.toggle('scrolled', self.scroll()>80);}});
+
+/* hero entrance — handled by js/gsap-animations.js */
+
+/* hero parallax on scroll */
+gsap.to('#heroImg',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* dust particles */
+const dustWrap=document.getElementById('dust');
+for(let i=0;i<34;i++){
+  const m=document.createElement('div');
+  m.className='dust-mote';
+  const size=1+Math.random()*2.4;
+  m.style.width=size+'px'; m.style.height=size+'px';
+  m.style.left=Math.random()*100+'%';
+  m.style.top=(40+Math.random()*60)+'%';
+  dustWrap.appendChild(m);
+  gsap.to(m,{
+    y:-(120+Math.random()*220), x:(Math.random()-0.5)*80,
+    opacity:.5+Math.random()*.4, duration:6+Math.random()*8,
+    repeat:-1, delay:Math.random()*6, ease:'sine.inOut',
+    onRepeat:()=>{ gsap.set(m,{y:0,opacity:0}); }
+  });
+}
+
+/* ================= MAGICAL EXTRACTION SEQUENCE ================= */
+const books=[
+  {genre:'Stories',title:'The Enemy',author:'Unknown Author',price:'₹499',old:'₹832',rank:'No. 01 — Featured',cls:'c-enemy'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 02 — Upcoming',cls:'c5'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 03 — Upcoming',cls:'c6'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 04 — Upcoming',cls:'c2'},
+  {genre:'Upcoming',title:'Not Yet Published',author:'Unknown Author',price:'Coming Soon',old:'',rank:'No. 05 — Upcoming',cls:'c4'}
+];
+let activeBook=0;
+const exhibitBook=document.getElementById('exhibitBook');
+const dotsWrap=document.getElementById('shelfDots');
+if (exhibitBook && dotsWrap) {
+  books.forEach((b,i)=>{ const d=document.createElement('div'); d.className='shelf-dot'+(i===0?' active':''); dotsWrap.appendChild(d); });
+
+  function renderBook(i,animate=true){
+    const b=books[i];
+    const setContent=()=>{
+      exhibitBook.className='exhibit-book '+b.cls;
+      document.getElementById('exhibitGenre').textContent=b.genre;
+      document.getElementById('exhibitTitle').textContent=b.title;
+      document.getElementById('exhibitAuthor').textContent=b.author;
+      document.getElementById('pRank').textContent=b.rank;
+      document.getElementById('pTitle').textContent=b.title;
+      document.getElementById('pAuthor').textContent='by '+b.author;
+      document.getElementById('pPrice').textContent=b.price;
+      document.getElementById('pOld').textContent=b.old;
+      document.getElementById('captionText').textContent=`"${b.title}" is about to find its reader.`;
+      [...dotsWrap.children].forEach((d,idx)=>d.classList.toggle('active',idx===i));
+    };
+    if(!animate){ setContent(); return; }
+    gsap.to(['#exhibitBook','#productCard'],{opacity:0,y:16,duration:.28,ease:'power2.in',onComplete:()=>{
+      setContent();
+      gsap.to('#exhibitBook',{opacity:1,y:0,duration:.5,ease:'power2.out'});
+      gsap.to('#productCard',{opacity:1,y:0,duration:.5,ease:'power2.out',delay:.1});
+    }});
+  }
+  renderBook(0,false);
+
+  document.getElementById('prevBook').addEventListener('click',()=>{ activeBook=(activeBook-1+books.length)%books.length; renderBook(activeBook); });
+  document.getElementById('nextBook').addEventListener('click',()=>{ activeBook=(activeBook+1)%books.length; renderBook(activeBook); });
+  window.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowRight'){ activeBook=(activeBook+1)%books.length; renderBook(activeBook); }
+    if(e.key==='ArrowLeft'){ activeBook=(activeBook-1+books.length)%books.length; renderBook(activeBook); }
+  });
+  /* touch swipe */
+  let touchStartX=0;
+  const stage=document.querySelector('.extract-stage');
+  if (stage) {
+    stage.addEventListener('touchstart',(e)=>{ touchStartX=e.touches[0].clientX; },{passive:true});
+    stage.addEventListener('touchend',(e)=>{
+      const dx=e.changedTouches[0].clientX-touchStartX;
+      if(Math.abs(dx)>40){
+        if(dx<0){ activeBook=(activeBook+1)%books.length; } else { activeBook=(activeBook-1+books.length)%books.length; }
+        renderBook(activeBook);
+      }
+    });
+  }
+  const wishlistBtn = document.getElementById('wishlistBtn');
+  if (wishlistBtn) {
+    wishlistBtn.addEventListener('click',function(){
+      const liked=this.classList.toggle('liked');
+      this.textContent=liked?'♥ Wishlisted':'♡ Wishlist';
+      this.style.color=liked?'#ff9d47':'';
+      this.style.borderColor=liked?'#ff9d47':'';
+    });
+  }
+
+  /* particle burst sparks */
+  const burst=document.getElementById('particleBurst');
+  if (burst) {
+    for(let i=0;i<16;i++){
+      const s=document.createElement('div');
+      s.className='spark';
+      s.style.left='50%'; s.style.top='50%';
+      burst.appendChild(s);
+    }
+  }
+
+  /* pinned scroll-driven extraction timeline */
+  const extractTl=gsap.timeline({
+    scrollTrigger:{ trigger:'.extract-scene', start:'top top', end:'bottom bottom', scrub:1 }
+  });
+  extractTl
+    .from('.extract-caption',{opacity:0,y:30,duration:.5})
+    .to('.extract-caption',{opacity:0,y:-20,duration:.4},'+=.6')
+    .from('#exhibitBook',{opacity:0,scale:.7,rotateY:-50,y:60,duration:1,ease:'power2.out'},'<')
+    .to('.spark',{
+        opacity:1,
+        x:()=>(Math.random()-0.5)*260,
+        y:()=>(Math.random()-0.5)*260,
+        duration:.8, stagger:0.02, ease:'power1.out'
+      },'<0.1')
+    .to('.spark',{opacity:0,duration:.6},'>-0.2')
+    .to('#exhibitBook',{rotateY:14,rotateX:-4,duration:1,ease:'power2.inOut'},'<')
+    .to('.spotlight',{scale:1.3,opacity:1,duration:1},'<')
+    .to('#exhibitBook',{scale:1.08,duration:.8,ease:'power2.out'},'-=.5')
+    .from('#productCard',{opacity:0,x:40,duration:.8,ease:'power2.out'},'-=.4')
+    .to('.extract-scrim',{opacity:.98,duration:.8},'-=.6');
+}
+
+/* Generic animations handled by cinematic CSS & Intersection Observer */
+
+/* stat counters */
+document.querySelectorAll('.stat2 .num').forEach((el)=>{
+  const target=+el.getAttribute('data-count'); const suffix=el.getAttribute('data-suffix')||'';
+  const obj={val:0};
+  ScrollTrigger.create({ trigger:el, start:'top 90%', once:true, onEnter:()=>{
+    gsap.to(obj,{val:target,duration:2,ease:'power2.out',onUpdate:()=>{ el.textContent=Math.floor(obj.val).toLocaleString()+suffix; }});
+  }});
+});
+
+/* magnetic buttons */
+document.querySelectorAll('.magnetic').forEach((btn)=>{
+  btn.addEventListener('mousemove',(e)=>{
+    const r=btn.getBoundingClientRect();
+    gsap.to(btn,{x:(e.clientX-r.left-r.width/2)*0.3,y:(e.clientY-r.top-r.height/2)*0.5,duration:.4,ease:'power2.out'});
+  });
+  btn.addEventListener('mouseleave',()=>gsap.to(btn,{x:0,y:0,duration:.5,ease:'elastic.out(1,0.4)'}));
+});
+
+/* faq accordion */
+document.querySelectorAll('.faq-item').forEach((item)=>{
+  const q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach((o)=>{ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null; });
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; }
+  });
+});
+
+/* newsletter success */
+document.getElementById('newsForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const s=document.getElementById('newsSuccess');
+  gsap.to(s,{opacity:1,duration:.4});
+  setTimeout(()=>gsap.to(s,{opacity:0,duration:.4}),2600);
+});
+
+/* swipers */
+new Swiper('.bsSwiper',{
+  slidesPerView:1.25, spaceBetween:24, loop:false,
+  autoplay:{delay:2600,disableOnInteraction:false,pauseOnMouseEnter:true},
+  navigation:{nextEl:'.bsSwiper .swiper-button-next',prevEl:'.bsSwiper .swiper-button-prev'},
+  pagination:{el:'.bsSwiper .swiper-pagination',clickable:true},
+  breakpoints:{ 640:{slidesPerView:2.2}, 1000:{slidesPerView:3.4}, 1300:{slidesPerView:4.2} }
+});
+new Swiper('.testiSwiper',{
+  slidesPerView:1, spaceBetween:24, loop:true,
+  autoplay:{delay:4200,disableOnInteraction:false},
+  pagination:{el:'.testiSwiper .swiper-pagination',clickable:true},
+  breakpoints:{ 800:{slidesPerView:2}, 1100:{slidesPerView:3} }
+});
+
+/* anchor smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',(e)=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); if(lenis){ lenis.scrollTo(target,{offset:-60}); } else { target.scrollIntoView({behavior:'smooth'}); } }
+  });
+});
+
+  ScrollTrigger.refresh();
+</script>
+<script src="js/gsap-animations.js?v=4"></script>
+<script src="js/cinematic.js"></script>
+</body>
+</html>

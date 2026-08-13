@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — Stories Not by an Author</title>
+<meta name="keywords" content="stories, author, independent authors, books, cinematic bookstore, read online, buy books">
+<meta property="og:title" content="Stories Not by an Author — Stories Discover Their Readers">
+<meta property="og:description" content="A cinematic bookstore for independent authors. Browse, discover, and buy books that found their readers the hard way — one page at a time.">
+<meta property="og:image" content="assets/logo/logo.png">
+<link rel="icon" href="assets/logo/logo.png" type="image/png">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .faq-container { max-width: 800px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border-color); padding: 24px 0; }
+    .faq-q { font-size: 1.25rem; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color 0.3s; }
+    .faq-q:hover { color: var(--wood-accent-dark); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease-smooth); color: var(--text-secondary); line-height: 1.6; }
+    .faq-a p { padding-top: 16px; margin: 0; }
+    .faq-item.open .faq-a { max-height: 200px; }
+  </style>
+</head>
+<body class="premium-layout">
+  <header class="site-nav-simple">
+    <a href="../index.html" class="logo-simple"><img src="../assets/images/logo/logo.jpeg" alt="Logo" class="logo-img-simple">Stories Not by an Author</a>
+    <nav class="nav-links">
+      <a href="books.html" class="nav-item-reveal delay-80">Collection</a>
+      <a href="categories.html" class="nav-item-reveal delay-160">Categories</a>
+      <a href="about.html" class="nav-item-reveal delay-240">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="search.html" class="nav-item-reveal delay-320">Search</a>
+      <a href="cart.html" class="btn-premium secondary nav-item-reveal delay-400 cart-count-display">Cart (0)</a>
+    </div>
+    <button class="site-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <a href="books.html">Collection</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About</a>
+    <a href="search.html">Search</a>
+    <a href="cart.html" class="cart-count-display">Cart (0)</a>
+  </nav>
+
+  <main class="premium-main">
+    <h1 class="gsap-reveal" style="text-align: center; margin-bottom: 64px;">Frequently Asked Questions</h1>
+    
+    <div class="faq-container">
+      <div class="faq-item gsap-reveal">
+        <div class="faq-q">When will books be available? <span>+</span></div>
+        <div class="faq-a"><p>Our first collection will be released soon.</p></div>
+      </div>
+      <div class="faq-item gsap-reveal">
+        <div class="faq-q">Can I preorder books? <span>+</span></div>
+        <div class="faq-a"><p>Preorders will open before launch.</p></div>
+      </div>
+      <div class="faq-item gsap-reveal">
+        <div class="faq-q">Can I publish my own book? <span>+</span></div>
+        <div class="faq-a"><p>Yes. Author submissions will open shortly.</p></div>
+      </div>
+      <div class="faq-item gsap-reveal">
+        <div class="faq-q">Why does every book say "Not Yet Published"? <span>+</span></div>
+        <div class="faq-a"><p>Because our first official collection is currently in production.</p></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-q').addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if(!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

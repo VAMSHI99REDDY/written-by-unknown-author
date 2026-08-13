@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — Stories Not by an Author</title>
+<meta name="keywords" content="stories, author, independent authors, books, cinematic bookstore, read online, buy books">
+<meta property="og:title" content="Stories Not by an Author — Stories Discover Their Readers">
+<meta property="og:description" content="A cinematic bookstore for independent authors. Browse, discover, and buy books that found their readers the hard way — one page at a time.">
+<meta property="og:image" content="assets/logo/logo.png">
+<link rel="icon" href="assets/logo/logo.png" type="image/png">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/cinematic.css">
+</head>
+<body class="premium-layout">
+  <header class="site-nav-simple">
+    <a href="../index.html" class="logo-simple"><img src="../assets/images/logo/logo.jpeg" alt="Logo" class="logo-img-simple">Stories Not by an Author</a>
+    <nav class="nav-links">
+      <a href="books.html" class="nav-item-reveal delay-80">Collection</a>
+      <a href="categories.html" class="nav-item-reveal delay-160">Categories</a>
+      <a href="about.html" class="nav-item-reveal delay-240">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="search.html" class="nav-item-reveal delay-320">Search</a>
+      <a href="cart.html" class="btn-premium secondary nav-item-reveal delay-400 cart-count-display">Cart (0)</a>
+    </div>
+    <button class="site-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <a href="books.html">Collection</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About</a>
+    <a href="search.html">Search</a>
+    <a href="cart.html" class="cart-count-display">Cart (0)</a>
+  </nav>
+
+  <main class="premium-main">
+    <div class="cinematic-reveal">
+      <form id="mainSearchForm" class="search-hero">
+        <input type="text" placeholder="Search by title, author, or genre..." autocomplete="off">
+      </form>
+    </div>
+
+    <!-- Empty State -->
+    <div id="searchEmptyState" class="empty-state">
+      <div class="empty-state-icon cinematic-reveal delay-100">📖</div>
+      <h2 class="cinematic-reveal delay-200" style="margin-bottom:16px;">Search the Unknown</h2>
+      <p class="cinematic-reveal delay-300" style="margin-bottom:32px; max-width: 450px;">Discover stories that haven't been discovered yet. Type a keyword above, or if you can't find it... perhaps that story hasn't been written yet.</p>
+      <a href="books.html" class="btn-premium primary cinematic-reveal delay-400">Explore Collection</a>
+    </div>
+
+    <!-- Search Results (Hidden by default, shown via JS) -->
+    <div id="searchResultsArea" style="display: none; margin-top: 40px;">
+      <h3 id="searchResultCount" class="cinematic-reveal" style="font-family: var(--font-sans); font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 32px;"></h3>
+      <div class="premium-grid" style="margin-top: 0;">
+        <!-- Simulated Result -->
+        <div class="book-card cinematic-reveal delay-100">
+          <a href="book-details.html" style="text-decoration: none; color: inherit; display: block;">
+            <div class="book-cover-placeholder enemy"></div>
+            <div class="status-badge" style="margin-bottom: 8px;">Featured</div>
+            <h3 style="margin-bottom:2px; font-size:1.05rem; font-weight: 600;">The Enemy</h3>
+            <p style="margin-bottom:8px; font-size:0.8rem;">Unknown Author</p>
+            <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px;">
+              <span style="font-family: var(--font-sans); font-size: 1.15rem; color: var(--text-primary); font-weight: 700;">₹499</span>
+            </div>
+          </a>
+          <div style="margin-top:auto; display:flex; gap:12px;">
+            <a href="book-details.html" class="btn-premium primary" style="flex:1; text-align:center; padding: 10px 16px; font-size: 0.78rem; border-radius: 4px;">View Details</a>
+            <button class="btn-premium secondary add-to-cart" style="flex:1; padding: 10px 16px; font-size: 0.78rem; border-radius: 4px;">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer-internal">
+    <div class="footer-top">
+      <div class="footer-brand cinematic-reveal">
+        <a href="../index.html" class="logo">Stories Not by an Author</a>
+        <p style="margin-top: 12px; font-size: 0.95rem; color: var(--text-secondary); max-width: 300px;">
+          A digital bookstore and community where every story finds its reader. Your story belongs here.
+        </p>
+      </div>
+      <div class="footer-links-grid cinematic-reveal delay-100">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="books.html">Collection</a>
+          <a href="categories.html">Categories</a>
+          <a href="books.html">New Arrivals</a>
+          <a href="books.html">Best Sellers</a>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <a href="about.html">Our Story</a>
+          <a href="about.html">Our Philosophy</a>
+          <a href="contact.html">Share Your Story</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="contact.html">Contact Us</a>
+          <a href="shipping-returns.html">Shipping & Returns</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms & Conditions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">X / Twitter</a>
+          <a href="#" class="social-link">Goodreads</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-newsletter cinematic-reveal delay-200">
+      <h4>Stay Close to the Stories</h4>
+      <p>New books, new voices, and stories worth discovering — delivered occasionally, never overwhelmingly.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Join the Journey</button>
+      </form>
+    </div>
+    <div class="footer-bottom cinematic-reveal delay-300">
+      <p>&copy; 2026 Stories Not by an Author. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="../js/gsap-animations.js"></script>
+  <script src="../js/main.js"></script>
+</html>

@@ -1,0 +1,210 @@
+/* ================================================================
+   CINEMATIC CSS SYSTEM — Stories Not by an Author
+   
+   NOTE: Element animation initial states (opacity: 0, translateY)
+   are now handled exclusively by GSAP via inline styles in
+   js/gsap-animations.js, not via CSS class selectors.
+   
+   This file provides:
+   1. Page-entry transition infrastructure
+   2. Stagger delay utilities (used when GSAP is unavailable)
+   3. CSS fallback animation states (.cinematic-reveal, etc.)
+   4. Button & nav hover micro-interactions
+   5. Reduced-motion accessibility overrides
+   ================================================================ */
+
+/* ── PAGE TRANSITION OVERLAY ─────────────────────────────────────
+   Body fade-in is now handled by GSAP inline styles only.
+   Page transitions use gsap.to(body, {opacity:0}) for exit.
+   No CSS needed to hide the body — it stays visible by default.
+──────────────────────────────────────────────────────────────── */
+body.page-fade-out {
+  pointer-events: none;
+}
+
+/* ── STAGGER DELAY UTILITIES ─────────────────────────────────────
+   Used by the CSS fallback (IntersectionObserver in main.js)
+   and kept for compatibility with existing HTML classes.
+──────────────────────────────────────────────────────────────── */
+.delay-80   { transition-delay: 80ms   !important; }
+.delay-100  { transition-delay: 100ms  !important; }
+.delay-120  { transition-delay: 120ms  !important; }
+.delay-150  { transition-delay: 150ms  !important; }
+.delay-160  { transition-delay: 160ms  !important; }
+.delay-200  { transition-delay: 200ms  !important; }
+.delay-240  { transition-delay: 240ms  !important; }
+.delay-300  { transition-delay: 300ms  !important; }
+.delay-320  { transition-delay: 320ms  !important; }
+.delay-400  { transition-delay: 400ms  !important; }
+.delay-500  { transition-delay: 500ms  !important; }
+.delay-600  { transition-delay: 600ms  !important; }
+.delay-700  { transition-delay: 700ms  !important; }
+.delay-800  { transition-delay: 800ms  !important; }
+.delay-900  { transition-delay: 900ms  !important; }
+.delay-1000 { transition-delay: 1000ms !important; }
+.delay-1100 { transition-delay: 1100ms !important; }
+.delay-1200 { transition-delay: 1200ms !important; }
+
+/* ── CSS FALLBACK ANIMATION STATES ──────────────────────────────
+   These only take effect when gsap-animations.js is NOT loaded
+   (CDN failure). The .revealed class transitions elements visible.
+   When GSAP IS active, it controls opacity/transform via inline
+   styles — NOT via these CSS classes. The CSS initial state is
+   intentionally excluded to avoid gsap.from() reading opacity:0
+   as the target state (which would cause no visible animation).
+──────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* CSS-fallback: only transition, no initial hidden state */
+  .cinematic-reveal {
+    transition:
+      opacity   1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      filter    1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Applied by IntersectionObserver fallback (main.js) */
+  .cinematic-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  .hero-title-cinematic {
+    transition:
+      opacity       1.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform     1.3s cubic-bezier(0.22, 1, 0.36, 1),
+      filter        1.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-title-cinematic.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  .nav-item-reveal {
+    transition:
+      opacity   0.75s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-item-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .badge-scale-reveal {
+    transition:
+      opacity   1.0s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.0s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .badge-scale-reveal.revealed {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .reveal-up {
+    transition:
+      opacity   1.0s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.0s cubic-bezier(0.22, 1, 0.36, 1),
+      filter    1.0s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-up.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* ── BUTTON HOVER ────────────────────────────────────────────
+     GSAP handles these via JS mouseenter/mouseleave.
+     CSS transitions here serve as a performant CSS-only fallback.
+  ─────────────────────────────────────────────────────────────── */
+  .btn,
+  .btn-premium {
+    transition:
+      background     0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow     0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color   0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      color          0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      transform      0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  /* ── NAVBAR LINK HOVER UNDERLINE ─────────────────────────────
+     CSS underline reveal — pure CSS, GSAP adds color transition.
+  ─────────────────────────────────────────────────────────────── */
+  .nav-links a {
+    position: relative;
+    transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+    transition: width 0.30s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    width: 100%;
+  }
+
+  /* ── BOOK CARD TITLE HOVER ───────────────────────────────────
+     Subtle letter-spacing shimmer on hover.
+  ─────────────────────────────────────────────────────────────── */
+  .book-card h3 {
+    transition:
+      color          0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      letter-spacing 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .book-card:hover h3 {
+    letter-spacing: 0.015em;
+  }
+  .bs-cover .t {
+    transition:
+      color          0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      letter-spacing 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .bs-card:hover .bs-cover .t {
+    letter-spacing: 0.015em;
+  }
+
+} /* end @media (prefers-reduced-motion: no-preference) */
+
+/* ── ACCESSIBILITY: prefers-reduced-motion ──────────────────────
+   Immediately reveal all animated elements. Override both CSS
+   initial states and any GSAP inline styles.
+──────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  /* Force-show everything instantly */
+  .cinematic-reveal,
+  .hero-title-cinematic,
+  .nav-item-reveal,
+  .badge-scale-reveal,
+  .reveal-up,
+  .book-card,
+  .gsap-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+  /* No hover transitions */
+  .btn, .btn-premium, .btn-arrow,
+  .nav-links a, .nav-links a::after,
+  .book-card h3, .bs-cover .t {
+    transition: none !important;
+    letter-spacing: inherit !important;
+  }
+  /* No page transition */
+  html.js-enabled body {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

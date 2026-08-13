@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js-enabled');</script>
+  <title>Categories — Stories Not by an Author</title>
+<meta name="keywords" content="stories, author, independent authors, books, cinematic bookstore, read online, buy books">
+<meta property="og:title" content="Stories Not by an Author — Stories Discover Their Readers">
+<meta property="og:description" content="A cinematic bookstore for independent authors. Browse, discover, and buy books that found their readers the hard way — one page at a time.">
+<meta property="og:image" content="assets/logo/logo.png">
+<link rel="icon" href="assets/logo/logo.png" type="image/png">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/cinematic.css">
+  <style>
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .cat-grid.revealed .cat-card {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+    .cat-card {
+      padding: 40px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      background: var(--surface-gray);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: background 0.3s var(--ease-smooth),
+                  box-shadow 0.3s var(--ease-smooth),
+                  border-color 0.3s var(--ease-smooth),
+                  transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .cat-card:hover {
+      background: var(--bg-color);
+      box-shadow: var(--shadow-hover);
+      border-color: transparent;
+      transform: translateY(-4px);
+    }
+    .cat-grid.revealed .cat-card:nth-child(1) { transition-delay: 50ms; }
+    .cat-grid.revealed .cat-card:nth-child(2) { transition-delay: 100ms; }
+    .cat-grid.revealed .cat-card:nth-child(3) { transition-delay: 150ms; }
+    .cat-grid.revealed .cat-card:nth-child(4) { transition-delay: 200ms; }
+    .cat-grid.revealed .cat-card:nth-child(5) { transition-delay: 250ms; }
+    .cat-grid.revealed .cat-card:nth-child(6) { transition-delay: 300ms; }
+    .cat-grid.revealed .cat-card:nth-child(7) { transition-delay: 350ms; }
+    .cat-grid.revealed .cat-card:nth-child(8) { transition-delay: 400ms; }
+    .cat-grid.revealed .cat-card:nth-child(9) { transition-delay: 450ms; }
+    .cat-grid.revealed .cat-card:nth-child(10) { transition-delay: 500ms; }
+    .cat-grid.revealed .cat-card:nth-child(11) { transition-delay: 550ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cat-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+    .header-actions { display: flex; align-items: center; }
+  </style>
+</head>
+<body class="premium-layout">
+  <header class="site-nav-simple">
+    <a href="../index.html" class="logo-simple"><img src="../assets/images/logo/logo.jpeg" alt="Logo" class="logo-img-simple">Stories Not by an Author</a>
+    <nav class="nav-links">
+      <a href="books.html" class="nav-item-reveal delay-80">Collection</a>
+      <a href="categories.html" class="nav-item-reveal delay-160">Categories</a>
+      <a href="about.html" class="nav-item-reveal delay-240">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="search.html" class="nav-item-reveal delay-320">Search</a>
+      <a href="cart.html" class="btn-premium secondary nav-item-reveal delay-400 cart-count-display">Cart (0)</a>
+    </div>
+    <button class="site-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <a href="books.html">Collection</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About</a>
+    <a href="search.html">Search</a>
+    <a href="cart.html" class="cart-count-display">Cart (0)</a>
+  </nav>
+
+  <main class="premium-main">
+    <div class="cinematic-reveal" style="text-align: center; margin-bottom: 60px;">
+      <h1 style="font-size: 3rem; letter-spacing: -0.02em; margin-bottom: 16px;">Find the story that speaks to you.</h1>
+      <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Different genres. Different worlds. Different voices. One place to discover them.</p>
+    </div>
+
+    <div class="cat-grid cinematic-reveal delay-200">
+      <a href="books.html" class="category-card">
+        <h3>Fiction</h3>
+        <p>Stories that transport you somewhere else.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Mystery & Thriller</h3>
+        <p>Secrets, suspense, investigations, and unexpected endings.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Romance</h3>
+        <p>Stories about love, relationships, connection, and heartbreak.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Fantasy</h3>
+        <p>Magic, impossible worlds, legends, and extraordinary adventures.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Science Fiction</h3>
+        <p>Future worlds, technology, space, and possibilities beyond imagination.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Self-Help & Personal Growth</h3>
+        <p>Books that help you understand yourself and grow.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Biography & Memoir</h3>
+        <p>Real lives, real experiences, and stories that shaped people.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Young Adult</h3>
+        <p>Stories about growing up, identity, friendship, and finding your place.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Poetry</h3>
+        <p>Emotion, thought, memory, and imagination expressed through words.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Children's Books</h3>
+        <p>Stories designed to inspire young minds and imaginations.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>History</h3>
+        <p>Stories and perspectives from the world that came before us.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+      <a href="books.html" class="category-card">
+        <h3>Philosophy</h3>
+        <p>Questions about life, existence, meaning, and human thought.</p>
+        <div class="cat-meta"><span>Explore &rarr;</span></div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer-internal">
+    <div class="footer-top">
+      <div class="footer-brand cinematic-reveal">
+        <a href="../index.html" class="logo">Stories Not by an Author</a>
+        <p style="margin-top: 12px; font-size: 0.95rem; color: var(--text-secondary); max-width: 300px;">
+          A digital bookstore and community where every story finds its reader. Your story belongs here.
+        </p>
+      </div>
+      <div class="footer-links-grid cinematic-reveal delay-100">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="books.html">Collection</a>
+          <a href="categories.html">Categories</a>
+          <a href="books.html">New Arrivals</a>
+          <a href="books.html">Best Sellers</a>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <a href="about.html">Our Story</a>
+          <a href="about.html">Our Philosophy</a>
+          <a href="contact.html">Share Your Story</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="contact.html">Contact Us</a>
+          <a href="shipping-returns.html">Shipping & Returns</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms & Conditions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">X / Twitter</a>
+          <a href="#" class="social-link">Goodreads</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-newsletter cinematic-reveal delay-200">
+      <h4>Stay Close to the Stories</h4>
+      <p>New books, new voices, and stories worth discovering — delivered occasionally, never overwhelmingly.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Join the Journey</button>
+      </form>
+    </div>
+    <div class="footer-bottom cinematic-reveal delay-300">
+      <p>&copy; 2026 Stories Not by an Author. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="../js/gsap-animations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

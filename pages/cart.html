@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js-enabled');</script>
+  <title>Cart — Stories Not by an Author</title>
+<meta name="keywords" content="stories, author, independent authors, books, cinematic bookstore, read online, buy books">
+<meta property="og:title" content="Stories Not by an Author — Stories Discover Their Readers">
+<meta property="og:description" content="A cinematic bookstore for independent authors. Browse, discover, and buy books that found their readers the hard way — one page at a time.">
+<meta property="og:image" content="assets/logo/logo.png">
+<link rel="icon" href="assets/logo/logo.png" type="image/png">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/cinematic.css">
+  <style>
+    .cart-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 48px;
+    }
+    @media (max-width: 900px) {
+      .cart-container { grid-template-columns: 1fr; }
+    }
+    .cart-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color); }
+    .cart-item { display: flex; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--border-color); margin-bottom: 32px; }
+    .cart-item-cover { width: 120px; aspect-ratio: 2/3; background: var(--surface-gray); border-radius: var(--radius-sm); }
+    .cart-item-details { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .order-summary { background: var(--surface-gray); padding: 32px; border-radius: var(--radius-lg); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--text-secondary); }
+    .summary-total { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,0.1); font-family: var(--font-serif); font-size: 1.5rem; color: var(--text-primary); font-weight: 600; }
+    .pre-launch-notice { background: rgba(212, 175, 106, 0.1); padding: 16px 24px; border-radius: var(--radius-sm); margin-bottom: 24px; color: var(--wood-accent-dark); font-size: 0.95rem; border: 1px solid rgba(212, 175, 106, 0.2); }
+  </style>
+</head>
+<body class="premium-layout">
+  <header class="site-nav-simple">
+    <a href="../index.html" class="logo-simple"><img src="../assets/images/logo/logo.jpeg" alt="Logo" class="logo-img-simple">Stories Not by an Author</a>
+    <nav class="nav-links">
+      <a href="books.html" class="nav-item-reveal delay-80">Collection</a>
+      <a href="categories.html" class="nav-item-reveal delay-160">Categories</a>
+      <a href="about.html" class="nav-item-reveal delay-240">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="search.html" class="nav-item-reveal delay-320">Search</a>
+      <a href="cart.html" class="btn-premium secondary nav-item-reveal delay-400 cart-count-display">Cart (1)</a>
+    </div>
+    <button class="site-burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <a href="books.html">Collection</a>
+    <a href="categories.html">Categories</a>
+    <a href="about.html">About</a>
+    <a href="search.html">Search</a>
+    <a href="cart.html" class="cart-count-display">Cart (1)</a>
+  </nav>
+
+  <main class="premium-main">
+    <div class="cinematic-reveal" style="margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px;">
+      <h1 style="font-size: 3rem; margin-bottom: 8px;">Your Reading List</h1>
+      <p style="font-size: 1.1rem; color: var(--text-secondary);">Review your selected stories before checkout.</p>
+    </div>
+
+    <div class="cart-container cinematic-reveal delay-100">
+      <div class="cart-items">
+        
+        <div class="cart-item">
+          <img src="../assets/images/books/coverpage.png" alt="The Enemy Cover" class="cart-item-img">
+          <div class="cart-item-details">
+            <h3 class="cart-item-title">The Enemy</h3>
+            <p class="cart-item-author">Unknown Author</p>
+            <p style="font-size: 0.85rem; color: var(--text-tertiary); margin-bottom: 16px;">Format: Hardcover</p>
+            <div class="cart-item-meta">
+              <div class="cart-qty">
+                <button type="button">−</button>
+                <input type="text" value="1" readonly>
+                <button type="button">+</button>
+              </div>
+              <div class="cart-item-price">₹499</div>
+              <button class="cart-item-remove">Remove</button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="cart-summary cinematic-reveal delay-200">
+        <h3>Order Summary</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>₹499</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="summary-row">
+          <span>Tax</span>
+          <span>Calculated at checkout</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <span>₹499</span>
+        </div>
+        <a href="checkout.html" class="btn-premium primary" style="display: block; width: 100%; text-align: center; margin-top: 24px; padding: 16px; font-size: 1.05rem;">
+          Secure Checkout
+        </a>
+        <div style="margin-top: 16px; display: flex; justify-content: center; gap: 8px;">
+          <span style="font-size: 1.2rem; color: #a1a1a6;">💳</span>
+          <span style="font-size: 1.2rem; color: #a1a1a6;">🔒</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer-internal">
+    <div class="footer-top">
+      <div class="footer-brand cinematic-reveal">
+        <a href="../index.html" class="logo">Stories Not by an Author</a>
+        <p style="margin-top: 12px; font-size: 0.95rem; color: var(--text-secondary); max-width: 300px;">
+          A digital bookstore and community where every story finds its reader. Your story belongs here.
+        </p>
+      </div>
+      <div class="footer-links-grid cinematic-reveal delay-100">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="books.html">Collection</a>
+          <a href="categories.html">Categories</a>
+          <a href="books.html">New Arrivals</a>
+          <a href="books.html">Best Sellers</a>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <a href="about.html">Our Story</a>
+          <a href="about.html">Our Philosophy</a>
+          <a href="contact.html">Share Your Story</a>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="contact.html">Contact Us</a>
+          <a href="shipping-returns.html">Shipping & Returns</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms & Conditions</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">X / Twitter</a>
+          <a href="#" class="social-link">Goodreads</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-newsletter cinematic-reveal delay-200">
+      <h4>Stay Close to the Stories</h4>
+      <p>New books, new voices, and stories worth discovering — delivered occasionally, never overwhelmingly.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Join the Journey</button>
+      </form>
+    </div>
+    <div class="footer-bottom cinematic-reveal delay-300">
+      <p>&copy; 2026 Stories Not by an Author. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="../js/gsap-animations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
